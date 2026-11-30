@@ -1,0 +1,6 @@
+{
+  "name": "AquaSuite — Housekeeping Operations Deck",
+  "description": "A 10-slide aquatic-themed visual presentation on Housekeeping Operations for English class, featuring short animated videos and zero-text hospitality photography.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
