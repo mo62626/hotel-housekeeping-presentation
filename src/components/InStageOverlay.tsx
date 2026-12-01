@@ -103,15 +103,15 @@ export function InStageOverlay({ mode, showArabic, onClose }: InStageOverlayProp
         {/* Interactive Proportional Timeline Bars Inside Stage */}
         <div className="my-auto space-y-2 py-2">
           <div className="grid grid-cols-12 items-center gap-2 px-1 sm:gap-3 sm:px-2">
-            <span className="col-span-5 text-[10px] font-medium text-slate-300 sm:col-span-4">
+            <span className="col-span-5 text-xs font-semibold text-slate-200 sm:col-span-4">
               Shift · Duration
             </span>
-            <div className="relative col-span-7 h-4 sm:col-span-8">
+            <div className="relative col-span-7 h-5 sm:col-span-8">
               {TIMELINE_HOUR_MARKERS.map((m) => (
                 <span
                   key={`stage-axis-${m.hourOffset}`}
                   style={{ left: `${(m.hourOffset / TIMELINE_WINDOW_HOURS) * 100}%` }}
-                  className="font-mono-tabular absolute top-0 -translate-x-1/2 text-[8px] text-slate-300 sm:text-[9px]"
+                  className="font-mono-tabular absolute top-0 -translate-x-1/2 text-[11px] font-semibold text-slate-200"
                 >
                   {m.label}
                 </span>
@@ -138,10 +138,10 @@ export function InStageOverlay({ mode, showArabic, onClose }: InStageOverlayProp
                   }`}
                 >
                   <div className="col-span-5 flex flex-wrap items-center justify-between gap-1 sm:col-span-4">
-                    <span className="truncate text-[11px] font-semibold text-white">
+                    <span className="truncate text-xs font-bold text-white">
                       {shift.code}
                     </span>
-                    <span className="font-mono-tabular text-[9px] text-[#E2C28B] whitespace-nowrap sm:text-[10px]">
+                    <span className="font-mono-tabular text-[11px] font-semibold text-[#EADCC3] whitespace-nowrap">
                       {shift.startTime}–{shift.endTime} ({formatShiftDuration(shift.durationHours)})
                     </span>
                   </div>
@@ -266,27 +266,27 @@ export function InStageOverlay({ mode, showArabic, onClose }: InStageOverlayProp
 
         {/* Compact KPI Strip */}
         <div className="my-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <div className="rounded-xl border border-white/12 bg-[#060C14]/65 px-3 py-2">
-            <span className="text-[10px] text-slate-300">Cleanliness Score</span>
-            <p className="font-mono-tabular text-base font-bold text-teal-300">
+          <div className="rounded-xl border border-white/12 bg-[#09121D]/75 px-3 py-2">
+            <span className="text-xs font-semibold text-slate-200">Cleanliness Score</span>
+            <p className="font-mono-tabular text-base font-bold text-teal-200">
               {summary.avgCleanliness}%
             </p>
           </div>
-          <div className="rounded-xl border border-white/12 bg-[#060C14]/65 px-3 py-2">
-            <span className="text-[10px] text-slate-300">Staff Efficiency</span>
-            <p className="font-mono-tabular text-base font-bold text-[#E2C28B]">
+          <div className="rounded-xl border border-white/12 bg-[#09121D]/75 px-3 py-2">
+            <span className="text-xs font-semibold text-slate-200">Staff Efficiency</span>
+            <p className="font-mono-tabular text-base font-bold text-[#EADCC3]">
               {summary.avgEfficiency}%
             </p>
           </div>
-          <div className="rounded-xl border border-white/12 bg-[#060C14]/65 px-3 py-2">
-            <span className="text-[10px] text-slate-300">Avg Turnaround</span>
+          <div className="rounded-xl border border-white/12 bg-[#09121D]/75 px-3 py-2">
+            <span className="text-xs font-semibold text-slate-200">Avg Turnaround</span>
             <p className="font-mono-tabular text-base font-bold text-white">
               {summary.avgTurnoverMinutes}m
             </p>
           </div>
-          <div className="rounded-xl border border-white/12 bg-[#060C14]/65 px-3 py-2">
-            <span className="text-[10px] text-slate-300">Handover Peak</span>
-            <p className="font-mono-tabular text-xs font-semibold text-teal-200">
+          <div className="rounded-xl border border-white/12 bg-[#09121D]/75 px-3 py-2">
+            <span className="text-xs font-semibold text-slate-200">Handover Peak</span>
+            <p className="font-mono-tabular text-xs font-bold text-teal-200">
               3:30 PM – 4:30 PM
             </p>
           </div>
@@ -350,22 +350,29 @@ export function InStageOverlay({ mode, showArabic, onClose }: InStageOverlayProp
           </ResponsiveContainer>
         </div>
 
-        {/* Bottom 12h Shift Metrics Summary Bar */}
-        <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-5">
-          {SHIFT_PERFORMANCE_BREAKDOWN.map((row) => (
-            <div
-              key={`stage-shift-perf-${row.id}`}
-              className="rounded-lg border border-white/10 bg-[#060C14]/55 px-2 py-1.5 text-[10px]"
-            >
-              <div className="flex items-center justify-between font-semibold text-white">
-                <span>{showArabic ? row.shiftLabelAr : row.shiftLabel}</span>
-                <span className="font-mono-tabular text-teal-300">{row.cleanlinessScore}%</span>
+        {/* Bottom 12h Shift Metrics Summary Bar + Research & Mind Map Hint */}
+        <div className="mt-2 space-y-1.5">
+          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">
+            {SHIFT_PERFORMANCE_BREAKDOWN.map((row) => (
+              <div
+                key={`stage-shift-perf-${row.id}`}
+                className="rounded-lg border border-white/10 bg-[#09121D]/70 px-2.5 py-1.5 text-xs"
+              >
+                <div className="flex items-center justify-between font-semibold text-white">
+                  <span>{showArabic ? row.shiftLabelAr : row.shiftLabel}</span>
+                  <span className="font-mono-tabular text-teal-200">{row.cleanlinessScore}%</span>
+                </div>
+                <p className="font-mono-tabular truncate text-[11px] text-slate-300">
+                  {showArabic ? row.windowLabelAr : row.windowLabel}
+                </p>
               </div>
-              <p className="font-mono-tabular truncate text-[9px] text-slate-400">
-                {showArabic ? row.windowLabelAr : row.windowLabel}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
+          <p className="text-center text-xs font-medium text-[#EADCC3]">
+            {showArabic
+              ? 'مرّر لأسفل لقسم الأداء لشرح: طريقة الاستخدام، خطوات الإصلاح عند المشكلات، وعلاقة البحث بالخريطة الذهنية'
+              : 'Scroll to Performance Metrics below for How-to-Use, 3-Step Problem Fixes & Mind Map'}
+          </p>
         </div>
       </div>
     );
@@ -698,15 +705,15 @@ export function InStageOverlay({ mode, showArabic, onClose }: InStageOverlayProp
             {aiErrorNote && <p className="text-[10px] text-amber-200/80">{aiErrorNote}</p>}
           </div>
         ) : quizRevealed ? (
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="space-y-2">
+            <div className="flex flex-col gap-2 text-xs">
               <span className="inline-flex items-center gap-1.5 font-semibold text-rose-200">
-                <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>
                   Mistake {mistake.id}: {mistake.label}
                 </span>
               </span>
-              <div className="flex items-center gap-1">
+              <div className="grid grid-cols-5 gap-1">
                 {scenario.mistakes.map((spot, idx) => (
                   <button
                     key={`quiz-step-${spot.id}`}
@@ -715,20 +722,20 @@ export function InStageOverlay({ mode, showArabic, onClose }: InStageOverlayProp
                       setQuizMistakeIdx(idx);
                       setQuizGuess({ x: spot.xPercent, y: spot.yPercent });
                     }}
-                    className={`font-mono-tabular h-6 w-6 rounded text-[10px] font-bold transition-colors ${
+                    className={`font-mono-tabular h-7 rounded text-xs font-bold transition-colors ${
                       idx === quizMistakeIdx
-                        ? 'bg-[#E2C28B] text-slate-950'
-                        : 'bg-white/10 text-teal-200 hover:bg-white/20'
+                        ? 'bg-[#EADCC3] text-slate-950'
+                        : 'bg-white/12 text-teal-200 hover:bg-white/20'
                     }`}
                   >
-                    {spot.id}
+                    #{spot.id}
                   </button>
                 ))}
               </div>
             </div>
             <p className="text-xs leading-relaxed text-slate-100">{mistake.solution}</p>
             {showArabic && (
-              <p dir="rtl" className="border-t border-white/15 pt-1 text-[11px] text-[#F5DFB5]">
+              <p dir="rtl" className="border-t border-white/15 pt-1.5 text-xs text-[#F4EAD5]">
                 التنفيذ الصحيح: {mistake.solutionAr}
               </p>
             )}

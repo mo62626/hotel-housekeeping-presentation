@@ -22,10 +22,10 @@ export function FilmstripBar({ slides, currentIndex, onSelectSlide }: FilmstripB
             onClick={() => onSelectSlide(idx)}
             aria-label={`Select slide ${slide.indexLabel}: ${slide.coach.topic}`}
             aria-current={isActive ? 'true' : undefined}
-            className={`group relative aspect-video w-28 shrink-0 overflow-hidden rounded-lg transition-all duration-200 focus-visible:outline-2 focus-visible:outline-teal-300 sm:w-32 lg:flex-1 ${
+            className={`spatial-float-card group relative aspect-video w-28 shrink-0 overflow-hidden rounded-xl transition-all duration-200 focus-visible:outline-2 focus-visible:outline-teal-300 sm:w-32 lg:flex-1 ${
               isActive
-                ? 'ring-2 ring-teal-300/90 shadow-[0_10px_24px_-10px_rgba(45,212,191,0.5)]'
-                : 'opacity-60 ring-1 ring-white/10 hover:opacity-95 hover:ring-white/30'
+                ? 'ring-2 ring-teal-300/90 shadow-[0_14px_28px_-10px_rgba(45,212,191,0.55)]'
+                : 'opacity-65 ring-1 ring-white/12 hover:opacity-100 hover:ring-white/35'
             }`}
           >
             <img

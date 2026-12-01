@@ -100,6 +100,22 @@ export function buildShiftSpeechSummary(shift: HousekeepingShift): string {
   return `${shift.title}. Operating from ${shift.startTime} to ${shift.endTime}, total duration ${formatShiftDuration(shift.durationHours)}, staffed by ${shift.teamSummary}. Primary duties include: ${dutiesText} Handover protocol: ${shift.handoverLink}`;
 }
 
+export function formatArabicClock(timeStr: string): string {
+  return timeStr
+    .replace(/\b(12:\d{2}|\d{1,2}:\d{2})\s*AM\b/gi, (_, hhmm: string) => {
+      const hour = Number(hhmm.split(':')[0]);
+      if (hour >= 1 && hour <= 4) return `${hhmm} فجراً`;
+      if (hour === 12) return `${hhmm} منتصف الليل`;
+      return `${hhmm} صباحاً`;
+    })
+    .replace(/\b(12:\d{2}|\d{1,2}:\d{2})\s*PM\b/gi, (_, hhmm: string) => {
+      const hour = Number(hhmm.split(':')[0]);
+      if (hour === 12 || hour === 1) return `${hhmm} ظهراً`;
+      if (hour >= 2 && hour <= 5) return `${hhmm} عصراً`;
+      return `${hhmm} مساءً`;
+    });
+}
+
 export const HOUSEKEEPING_SHIFTS: HousekeepingShift[] = [
   {
     id: 'am-public',
@@ -116,7 +132,7 @@ export const HOUSEKEEPING_SHIFTS: HousekeepingShift[] = [
     handoverLink:
       'Receives dawn logbook from Night Crew (6:00 AM – 6:30 AM); briefs afternoon Lobby Lead at 2:00 PM – 2:30 PM.',
     handoverLinkAr:
-      'يستلم سجل الفجر من فريق الليل (6:00 صباحاً – 6:30 صباحاً) ويسلم تقرير المناطق العامة الساعة 2:00 – 2:30 مساءً.',
+      'يستلم سجل الفجر من فريق الليل (6:00 صباحاً – 6:30 صباحاً) ويسلم تقرير المناطق العامة الساعة 2:00 – 2:30 عصراً.',
     primaryDuties: [
       {
         id: 'am-pub-1',
@@ -146,7 +162,7 @@ export const HOUSEKEEPING_SHIFTS: HousekeepingShift[] = [
         detail:
           'Re-align lounge chairs symmetrically, restock public restroom amenities, and sign the 2:30 PM floor readiness log.',
         detailAr:
-          'إعادة تنسيق المقاعد بتناظر، وتزويد مستلزمات الحمامات العامة، وتوقيع سجل التسليم الساعة 2:30 مساءً.',
+          'إعادة تنسيق المقاعد بتناظر، وتزويد مستلزمات الحمامات العامة، وتوقيع سجل التسليم الساعة 2:30 عصراً.',
       },
     ],
   },
@@ -165,17 +181,17 @@ export const HOUSEKEEPING_SHIFTS: HousekeepingShift[] = [
     handoverLink:
       'Mandatory 60-minute AM → PM Handover from 3:30 PM to 4:30 PM covering DND rooms, maintenance tickets, and carts.',
     handoverLinkAr:
-      'فترة تسليم وتسلم إلزامية لمدة 60 دقيقة (3:30 مساءً – 4:30 مساءً) للغرف المتبقية وبلاغات الصيانة والعربات.',
+      'فترة تسليم وتسلم إلزامية لمدة 60 دقيقة (3:30 عصراً – 4:30 عصراً) للغرف المتبقية وبلاغات الصيانة والعربات.',
     primaryDuties: [
       {
         id: 'am-rm-1',
-        timeWindow: '7:45 AM – 9:30 AM',
+        timeWindow: '8:00 AM – 9:30 AM',
         title: 'Briefing, Trolley Par Stock & Early Departures',
         titleAr: 'الاجتماع الصباحي وتجهيز العربات',
         detail:
-          'Conduct 7:45 AM shift briefing, load exact par-stock linens & color-coded caddies, and prioritize early departures.',
+          'Conduct 8:00 AM shift briefing, load exact par-stock linens & color-coded caddies, and prioritize early departures.',
         detailAr:
-          'عقد اجتماع 7:45 صباحاً، وتجهيز المخزون القياسي وأدوات التعقيم الملونة، والبدء بغرف المغادرة المبكرة.',
+          'عقد اجتماع 8:00 صباحاً، وتجهيز المخزون القياسي وأدوات التعقيم الملونة، والبدء بغرف المغادرة المبكرة.',
       },
       {
         id: 'am-rm-2',

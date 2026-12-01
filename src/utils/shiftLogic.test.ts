@@ -5,6 +5,7 @@ import {
   buildShiftSpeechSummary,
   calculateShiftTimelineGeometry,
   filterShiftsByPhase,
+  formatArabicClock,
   formatShiftDuration,
   HOUSEKEEPING_SHIFTS,
   TIMELINE_HOUR_MARKERS,
@@ -85,4 +86,11 @@ test('formatShiftDuration and filterShiftsByPhase return expected results', () =
   assert.equal(filterShiftsByPhase(HOUSEKEEPING_SHIFTS, 'am').length, 2);
   assert.equal(filterShiftsByPhase(HOUSEKEEPING_SHIFTS, 'handover').length, 1);
   assert.equal(filterShiftsByPhase(HOUSEKEEPING_SHIFTS, 'pm').length, 1);
+});
+
+test('formatArabicClock renders intuitive Arabic day periods (صباحاً / عصراً / مساءً / فجراً)', () => {
+  assert.equal(formatArabicClock('6:00 AM – 2:30 PM'), '6:00 صباحاً – 2:30 عصراً');
+  assert.equal(formatArabicClock('3:30 PM – 4:30 PM'), '3:30 عصراً – 4:30 عصراً');
+  assert.equal(formatArabicClock('11:00 PM – 7:00 AM'), '11:00 مساءً – 7:00 صباحاً');
+  assert.equal(formatArabicClock('1:30 AM – 5:30 AM'), '1:30 فجراً – 5:30 صباحاً');
 });

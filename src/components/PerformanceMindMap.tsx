@@ -62,7 +62,7 @@ export function PerformanceMindMap({
   return (
     <div
       data-testid="performance-mind-map"
-      className="space-y-5 rounded-2xl border border-white/[0.08] bg-[#080D15] p-5 sm:p-6"
+      className="space-y-5 rounded-2xl border border-white/[0.08] bg-[#0A1320]/90 p-5 sm:p-6"
     >
       {/* Mind Map Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
@@ -103,8 +103,8 @@ export function PerformanceMindMap({
                 key={`svg-left-${b.id}`}
                 d={`M 412 190 C 370 190, 365 ${b.y}, 322 ${b.y}`}
                 fill="none"
-                stroke={active ? '#2DD4BF' : 'rgba(255,255,255,0.16)'}
-                strokeWidth={active ? 2.6 : 1.4}
+                stroke={active ? '#7DD8CD' : 'rgba(255,255,255,0.16)'}
+                strokeWidth={active ? 2.4 : 1.4}
                 strokeDasharray={active ? undefined : '5 5'}
               />
             );
@@ -122,8 +122,8 @@ export function PerformanceMindMap({
                 key={`svg-right-${b.id}`}
                 d={`M 588 190 C 630 190, 635 ${b.y}, 678 ${b.y}`}
                 fill="none"
-                stroke={active ? '#F5DFB5' : 'rgba(255,255,255,0.16)'}
-                strokeWidth={active ? 2.6 : 1.4}
+                stroke={active ? '#EADCC3' : 'rgba(255,255,255,0.16)'}
+                strokeWidth={active ? 2.4 : 1.4}
                 strokeDasharray={active ? undefined : '5 5'}
               />
             );
@@ -134,27 +134,27 @@ export function PerformanceMindMap({
         <div className="space-y-3 lg:col-span-4">{leftNodes.map(renderNodeButton)}</div>
 
         {/* Center Research Title Hub */}
-        <div className="relative z-10 flex flex-col items-center justify-center rounded-2xl border border-[#F5DFB5]/45 bg-[#0A1320] p-5 text-center shadow-[0_0_40px_-14px_rgba(245,223,181,0.3)] lg:col-span-4">
-          <span className="text-xs font-semibold text-[#F5DFB5]">
+        <div className="relative z-10 flex flex-col items-center justify-center rounded-2xl border border-[#EADCC3]/35 bg-[#0D1827] p-5 text-center shadow-[0_0_32px_-14px_rgba(234,220,195,0.22)] lg:col-span-4">
+          <span className="text-xs font-semibold text-[#EADCC3]">
             Core Research Title · عنوان البحث
           </span>
-          <h4 className="font-display mt-2 text-2xl font-semibold text-white">
+          <h4 className="font-display mt-2 text-2xl font-bold text-white">
             Housekeeping Operations
           </h4>
           {showArabic && (
-            <p dir="rtl" className="mt-1 text-sm font-semibold text-teal-200">
+            <p dir="rtl" className="mt-1 text-sm font-bold text-teal-200">
               عمليات الإشراف الداخلي في إدارة الضيافة
             </p>
           )}
           <div
             aria-hidden="true"
-            className="my-3 h-px w-24 bg-gradient-to-r from-transparent via-teal-300/60 to-transparent"
+            className="my-3 h-px w-24 bg-gradient-to-r from-transparent via-teal-300/50 to-transparent"
           />
-          <p className="text-xs leading-relaxed text-slate-300">
+          <p className="text-xs font-medium leading-relaxed text-slate-300">
             {RESEARCH_TITLE_LINK.subtitleEn}
           </p>
           {showArabic && (
-            <p dir="rtl" className="mt-2 text-xs leading-relaxed text-[#F5DFB5]/90">
+            <p dir="rtl" className="mt-2 text-xs font-medium leading-relaxed text-[#EADCC3]/95">
               {RESEARCH_TITLE_LINK.subtitleAr}
             </p>
           )}
@@ -167,7 +167,7 @@ export function PerformanceMindMap({
       {/* Selected Mind Map Branch Explanation + Usage + Problem Fix */}
       <div
         data-testid="mindmap-detail-panel"
-        className="grid grid-cols-1 gap-4 rounded-xl border border-white/10 bg-[#060B12] p-4 sm:p-5 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-4 rounded-xl border border-white/10 bg-[#09121D] p-4 sm:p-5 lg:grid-cols-3"
       >
         <div className="space-y-1.5">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-[#F5DFB5]">

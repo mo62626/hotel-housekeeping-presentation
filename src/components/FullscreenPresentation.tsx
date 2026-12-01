@@ -193,13 +193,13 @@ export function FullscreenPresentation({
       {/* Top-Right Obsidian Glass Control Dock + Live Word-by-Word Caption */}
       <div className="absolute right-3 top-3 z-20 flex max-w-[calc(100vw-1.5rem)] flex-col items-end gap-2.5 sm:right-5 sm:top-5">
         <div
-          className={`flex flex-wrap items-center justify-end gap-1 rounded-xl border border-white/12 bg-[#080E16]/85 px-2 py-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-md transition-opacity duration-300 sm:px-2.5 ${
+          className={`flex flex-wrap items-center justify-end gap-1 rounded-xl border border-white/12 bg-[#09121D]/88 px-2 py-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-md transition-opacity duration-300 sm:px-2.5 ${
             controlsVisible || isNarrating || spatialArActive || stageOverlayMode !== 'none'
               ? 'opacity-100'
               : 'pointer-events-none opacity-0'
           }`}
         >
-          <span className="font-mono-tabular px-2 text-xs font-medium text-[#E2C28B] whitespace-nowrap">
+          <span className="font-mono-tabular px-2 text-xs font-semibold text-[#EADCC3] whitespace-nowrap">
             {formatSlideCounter(currentIndex, slides.length)}
           </span>
 

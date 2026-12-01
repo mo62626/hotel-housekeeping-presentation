@@ -68,22 +68,22 @@ test('presentation contains 10 Housekeeping Operations slides with 4 real MP4 vi
   }
 });
 
-test('audience Q&A finale includes 3 hotel mistake audit scenarios with 5 calibrated distinct spot coordinates and bilingual execution steps', () => {
+test('audience Q&A finale includes 3 hotel mistake audit scenarios with 10 calibrated distinct spot coordinates and bilingual execution steps', () => {
   assert.equal(MISTAKE_CHALLENGES.length, 3);
   for (const scenario of MISTAKE_CHALLENGES) {
     assert.ok(scenario.imageSrc.startsWith('/src/assets/images/hk_mistake_'));
     assert.ok(scenario.fixedImageSrc.startsWith('/src/assets/images/hk_fixed_'));
-    assert.ok(scenario.auditZones.length >= 5);
+    assert.ok(scenario.auditZones.length >= 10);
     assert.ok(scenario.audiencePrompt.length > 25);
     assert.ok(scenario.audiencePromptAr.length > 20);
     assert.ok(scenario.preventionRule.length > 20);
     assert.ok(scenario.preventionRuleAr.length > 15);
-    assert.equal(scenario.mistakes.length, 5);
+    assert.equal(scenario.mistakes.length, 10);
     for (let i = 0; i < scenario.mistakes.length; i += 1) {
       const spot = scenario.mistakes[i];
       assert.equal(spot.id, i + 1);
-      assert.ok(spot.xPercent >= 10 && spot.xPercent <= 95);
-      assert.ok(spot.yPercent >= 10 && spot.yPercent <= 90);
+      assert.ok(spot.xPercent >= 4 && spot.xPercent <= 96);
+      assert.ok(spot.yPercent >= 10 && spot.yPercent <= 95);
       assert.ok(spot.mistake.length > 25 && spot.mistakeAr.length > 20);
       assert.ok(spot.solution.length > 25 && spot.solutionAr.length > 20);
       for (let j = i + 1; j < scenario.mistakes.length; j += 1) {
@@ -92,6 +92,14 @@ test('audience Q&A finale includes 3 hotel mistake audit scenarios with 5 calibr
         assert.ok(dist >= 12, `Spots ${spot.id} and ${other.id} in ${scenario.id} too close: ${dist}`);
       }
     }
+  }
+
+  const finalSlideSpeech = buildFullSlideSpeech(PRESENTATION_SLIDES[9]).toLowerCase();
+  assert.ok(finalSlideSpeech.includes('strengths'));
+  assert.ok(finalSlideSpeech.includes('weaknesses'));
+  assert.ok(finalSlideSpeech.includes('challenges'));
+  for (const slide of PRESENTATION_SLIDES) {
+    assert.ok(!/aquasuite/i.test(buildFullSlideSpeech(slide)));
   }
 });
 

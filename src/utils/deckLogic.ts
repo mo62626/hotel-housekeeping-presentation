@@ -77,6 +77,7 @@ export function getTransitionAnimationClass(
 }
 
 export function buildFullSlideSpeech(slide: PresentationSlide): string {
-  const { openingHook, coreExplanation, transitionLine } = slide.coach;
-  return `${openingHook} ${coreExplanation} ${transitionLine}`;
+  const { openingHook, coreExplanation, hotspots, transitionLine } = slide.coach;
+  const hotspotSpeech = hotspots.map((spot) => spot.englishPhrase).join(' ');
+  return `${openingHook} ${coreExplanation} ${hotspotSpeech} ${transitionLine}`.trim();
 }

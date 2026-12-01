@@ -177,8 +177,8 @@ export function useSlideNarration(
       }
 
       const availableVoices = voices.length > 0 ? voices : synth.getVoices();
-      const broadcastVoice = selectBroadcastVoice(availableVoices);
-      const clampedRate = Math.min(1.35, Math.max(0.65, rate * 1.03));
+      const broadcastVoice = selectBroadcastVoice(availableVoices, 'en');
+      const clampedRate = Math.min(1.28, Math.max(0.65, rate * 0.94));
 
       // Speak short individual segments sequentially so the first phrase begins almost instantly (<100ms)
       const speakSegmentAt = (segIdx: number) => {
@@ -216,7 +216,7 @@ export function useSlideNarration(
 
         const utterance = new SpeechSynthesisUtterance(seg.text);
         utterance.lang = 'en-US';
-        utterance.pitch = 0.94;
+        utterance.pitch = 0.85;
         utterance.rate = clampedRate;
         if (broadcastVoice) {
           utterance.voice = broadcastVoice;
@@ -272,7 +272,7 @@ export function useSlideNarration(
     scheduleNextWord(2, myToken);
   }, [plan, rate, totalSec, voices, clearTimers, scheduleNextWord, finishAndNotify]);
 
-  // Auto-start narration when Guided 10m Tour advances to a new slide
+  // Auto-start narration when Guided Deck advances to a new slide
   const lastAutoSignalRef = useRef<number>(0);
   useEffect(() => {
     const signal = options?.autoStartSignal ?? 0;

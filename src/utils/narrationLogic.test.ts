@@ -19,32 +19,50 @@ test('buildNarrationPlan builds opening, core explanation, 3 hotspot segments, a
     assert.equal(plan.segments[3].hotspot?.id, 2);
     assert.equal(plan.segments[4].hotspot?.id, 3);
     assert.equal(plan.segments[5].hotspot, null);
-    assert.ok(plan.totalWords > 90);
+    assert.ok(plan.totalWords > 85);
     assert.ok(plan.segments.every((seg) => seg.arabicText.length > 8));
   }
 });
 
-test('full 10-slide broadcast narration completes strictly within 10 minutes (540s–600s) with balanced slide pacing', () => {
+test('guided deck narration keeps every slide concise and balanced without long intro filler', () => {
   const stats = calculateDeckNarrationStats(PRESENTATION_SLIDES, 1);
-  assert.ok(stats.totalSeconds <= 600, `Expected <= 600s (10 min), got ${stats.totalSeconds}s`);
-  assert.ok(stats.totalSeconds >= 540, `Expected >= 540s (9 min), got ${stats.totalSeconds}s`);
+  assert.ok(
+    stats.totalSeconds >= 420 && stats.totalSeconds <= 660,
+    `Expected totalSeconds between 420s and 660s, got ${stats.totalSeconds}s`
+  );
 
   for (let i = 0; i < stats.perSlideSeconds.length; i += 1) {
     const sec = stats.perSlideSeconds[i];
-    assert.ok(sec >= 48 && sec <= 65, `Slide ${i + 1} duration ${sec}s out of 48s–65s balance`);
+    assert.ok(sec >= 38 && sec <= 75, `Slide ${i + 1} duration ${sec}s out of 38s–75s balance`);
   }
 });
 
-test('selectBroadcastVoice prioritizes natural studio US English broadcast voices over generic or compact voices', () => {
-  const picked = selectBroadcastVoice([
+test('selectBroadcastVoice strictly chooses authoritative Male commercial voices over female synthesizer voices', () => {
+  const pickedEn = selectBroadcastVoice([
     { name: 'eSpeak English', lang: 'en-GB' },
-    { name: 'Samantha Compact', lang: 'en-US' },
     { name: 'Google US English', lang: 'en-US' },
+    { name: 'Samantha Compact', lang: 'en-US' },
+    { name: 'Microsoft Guy Online (Natural)', lang: 'en-US' },
     { name: 'French Voice', lang: 'fr-FR' },
   ]);
-  assert.equal(picked?.name, 'Google US English');
+  assert.equal(pickedEn?.name, 'Microsoft Guy Online (Natural)');
 
-  assert.equal(selectBroadcastVoice([{ name: 'Arabic', lang: 'ar-EG' }]), null);
+  const pickedUkMale = selectBroadcastVoice([
+    { name: 'Google US English', lang: 'en-US' },
+    { name: 'Daniel', lang: 'en-GB' },
+  ]);
+  assert.equal(pickedUkMale?.name, 'Daniel');
+
+  const pickedArMale = selectBroadcastVoice(
+    [
+      { name: 'Microsoft Salma Online', lang: 'ar-EG' },
+      { name: 'Microsoft Shakir Online (Natural)', lang: 'ar-EG' },
+    ],
+    'ar'
+  );
+  assert.equal(pickedArMale?.name, 'Microsoft Shakir Online (Natural)');
+
+  assert.equal(selectBroadcastVoice([{ name: 'Arabic', lang: 'ar-EG' }], 'en'), null);
 });
 
 test('getNarrationStateAtWord reveals words per segment, activates hotspot, and clears when complete', () => {
@@ -56,7 +74,7 @@ test('getNarrationStateAtWord reveals words per segment, activates hotspot, and 
   assert.equal(idle.activeHotspot, null);
   assert.equal(idle.isComplete, false);
 
-  // Mid-opening hook (first 3 words)
+  // Mid-opening segment (first 3 words)
   const opening = getNarrationStateAtWord(plan, 3);
   assert.equal(opening.visibleText, plan.segments[0].words.slice(0, 3).join(' '));
   assert.equal(opening.visibleTextAr, plan.segments[0].arabicText);

@@ -215,16 +215,16 @@ export function PerformanceMetricsSection({
       id="performance-metrics"
       aria-label="Performance Metrics for Cleanliness Scores and Staff Efficiency"
       data-testid="performance-metrics-section"
-      className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0B1421]/85 p-5 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.75)] backdrop-blur-md sm:p-9"
+      className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0D1624]/82 p-5 shadow-[0_24px_64px_-24px_rgba(0,0,0,0.7)] backdrop-blur-md sm:p-9"
     >
       <div className="space-y-7">
         {/* Editorial Section Header & Interactive Filters */}
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/[0.08] pb-6">
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium text-[#F5DFB5]">
+            <p className="text-sm font-semibold text-[#EADCC3]">
               Monthly Hospitality Audit · Nov 01 – Nov 30 · 12-Hour AM &amp; PM Shifts
             </p>
-            <h2 className="font-display mt-1.5 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display mt-1.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Performance Metrics &amp; Troubleshooting
             </h2>
             {showArabic && (
@@ -570,19 +570,19 @@ export function PerformanceMetricsSection({
                   >
                     <defs>
                       <linearGradient id="aquaCleanGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#2DD4BF" stopOpacity={0.34} />
-                        <stop offset="95%" stopColor="#2DD4BF" stopOpacity={0.0} />
+                        <stop offset="5%" stopColor="#7DD8CD" stopOpacity={0.28} />
+                        <stop offset="95%" stopColor="#7DD8CD" stopOpacity={0.0} />
                       </linearGradient>
                       <linearGradient id="champagneEffGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#F5DFB5" stopOpacity={0.28} />
-                        <stop offset="95%" stopColor="#F5DFB5" stopOpacity={0.0} />
+                        <stop offset="5%" stopColor="#EADCC3" stopOpacity={0.24} />
+                        <stop offset="95%" stopColor="#EADCC3" stopOpacity={0.0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
                     <XAxis
                       dataKey="dateLabel"
                       stroke="#64748B"
-                      tick={{ fill: '#94A3B8', fontSize: 11 }}
+                      tick={{ fill: '#CBD5E1', fontSize: 11 }}
                       tickLine={false}
                       axisLine={false}
                       minTickGap={22}
@@ -590,7 +590,7 @@ export function PerformanceMetricsSection({
                     <YAxis
                       domain={[80, 100]}
                       stroke="#64748B"
-                      tick={{ fill: '#94A3B8', fontSize: 11 }}
+                      tick={{ fill: '#CBD5E1', fontSize: 11 }}
                       tickLine={false}
                       axisLine={false}
                       tickFormatter={(v) => `${v}%`}
@@ -598,12 +598,12 @@ export function PerformanceMetricsSection({
                     <Tooltip content={<DailyTrendTooltip showArabic={showArabic} />} />
                     <ReferenceLine
                       y={CLEANLINESS_TARGET_PERCENT}
-                      stroke="rgba(45,212,191,0.4)"
+                      stroke="rgba(125,216,205,0.45)"
                       strokeDasharray="4 4"
                     />
                     <ReferenceLine
                       y={EFFICIENCY_TARGET_PERCENT}
-                      stroke="rgba(245,223,181,0.35)"
+                      stroke="rgba(234,220,195,0.4)"
                       strokeDasharray="3 3"
                     />
                     {(seriesFocus === 'both' || seriesFocus === 'cleanliness') && (
@@ -611,10 +611,10 @@ export function PerformanceMetricsSection({
                         type="monotone"
                         dataKey="cleanlinessScore"
                         name="Cleanliness Score"
-                        stroke="#2DD4BF"
+                        stroke="#7DD8CD"
                         strokeWidth={2.2}
                         fill="url(#aquaCleanGradient)"
-                        activeDot={{ r: 5, fill: '#2DD4BF', stroke: '#060A10', strokeWidth: 2 }}
+                        activeDot={{ r: 5, fill: '#7DD8CD', stroke: '#09121D', strokeWidth: 2 }}
                       />
                     )}
                     {(seriesFocus === 'both' || seriesFocus === 'efficiency') && (
@@ -622,10 +622,10 @@ export function PerformanceMetricsSection({
                         type="monotone"
                         dataKey="staffEfficiency"
                         name="Staff Efficiency"
-                        stroke="#F5DFB5"
+                        stroke="#EADCC3"
                         strokeWidth={2}
                         fill="url(#champagneEffGradient)"
-                        activeDot={{ r: 5, fill: '#F5DFB5', stroke: '#060A10', strokeWidth: 2 }}
+                        activeDot={{ r: 5, fill: '#EADCC3', stroke: '#09121D', strokeWidth: 2 }}
                       />
                     )}
                   </AreaChart>
@@ -680,14 +680,14 @@ export function PerformanceMetricsSection({
                     <Bar
                       dataKey="cleanlinessScore"
                       name="Cleanliness %"
-                      fill="#2DD4BF"
+                      fill="#7DD8CD"
                       radius={[4, 4, 0, 0]}
                       maxBarSize={18}
                     />
                     <Bar
                       dataKey="staffEfficiency"
                       name="Efficiency %"
-                      fill="#F5DFB5"
+                      fill="#EADCC3"
                       radius={[4, 4, 0, 0]}
                       maxBarSize={18}
                     />

@@ -1,347 +1,281 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
-    --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-display: "Cormorant Garamond", Georgia, serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-display: "Alexandria", "Readex Pro", sans-serif;
+    --font-body: "Readex Pro", "Alexandria", sans-serif;
+    --font-outfit: "Outfit", "Readex Pro", sans-serif;
   }
 
   html,
   body {
-    font-family: var(--font-sans);
-    background-color: #070e18;
-    color: #f4f6f9;
-    letter-spacing: 0.01em;
+    font-family: var(--font-body);
+    font-weight: 500;
+    line-height: 1.65;
     overflow-x: hidden;
     -webkit-text-size-adjust: 100%;
   }
 
-  /* Responsive mobile-first font scale (360px-639px scales smoothly; >=640px uses standard 16px) */
-  html {
-    font-size: clamp(13.5px, 3.65vw, 16px);
-  }
-
-  @media (min-width: 640px) {
-    html {
-      font-size: 16px;
-    }
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
   }
 }
 
-.font-display {
-  font-family: var(--font-display);
-  text-wrap: balance;
-}
-
+.font-outfit,
 .font-mono-tabular {
-  font-family: var(--font-mono);
+  font-family: var(--font-outfit);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes ambientDriftOne {
+/* ================================
+   4-Layer Ambient Hospitality Motion
+   ================================ */
+@keyframes bg-pan-zoom {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.4%, 1%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ambient-drift-a {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.85;
+    opacity: 0.65;
   }
   50% {
-    transform: translate3d(8%, 6%, 0) scale(1.09);
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(-3%, 2%, 0) scale(0.98);
-    opacity: 0.85;
-  }
-}
-
-@keyframes ambientDriftTwo {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1.04);
-    opacity: 0.8;
-  }
-  50% {
-    transform: translate3d(-7%, -5%, 0) scale(0.95);
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(4%, -2%, 0) scale(1.04);
-    opacity: 0.8;
-  }
-}
-
-@keyframes ambientDriftThree {
-  0% {
-    transform: translate3d(-4%, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(6%, -6%, 0) scale(1.08);
-  }
-  100% {
-    transform: translate3d(-4%, 0, 0) scale(1);
-  }
-}
-
-@keyframes waveGlide {
-  0% {
-    transform: translate3d(-1.5%, 0, 0) scaleY(1);
-  }
-  50% {
-    transform: translate3d(1.5%, -0.8%, 0) scaleY(1.03);
-  }
-  100% {
-    transform: translate3d(-1.5%, 0, 0) scaleY(1);
-  }
-}
-
-@keyframes kenBurnsSlow {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: scale(1.065) translate3d(-1.4%, -0.8%, 0);
-  }
-  100% {
-    transform: scale(1.02) translate3d(0.9%, -0.3%, 0);
-  }
-}
-
-@keyframes kenBurnsReverse {
-  0% {
-    transform: scale(1.075) translate3d(1%, 0.5%, 0);
-  }
-  50% {
-    transform: scale(1.02) translate3d(-0.9%, -0.4%, 0);
-  }
-  100% {
-    transform: scale(1.055) translate3d(0, 0.2%, 0);
-  }
-}
-
-@keyframes kenBurnsPan {
-  0% {
-    transform: scale(1.05) translate3d(-1.5%, 0, 0);
-  }
-  50% {
-    transform: scale(1.07) translate3d(1.2%, -0.6%, 0);
-  }
-  100% {
-    transform: scale(1.04) translate3d(-0.5%, 0.4%, 0);
-  }
-}
-
-@keyframes slideDissolve {
-  0% {
-    opacity: 0;
-    transform: scale(1.025);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes slideDollyNext {
-  0% {
-    opacity: 0;
-    transform: scale(1.06) translate3d(2.5%, 0, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-}
-
-@keyframes slideDollyPrev {
-  0% {
-    opacity: 0;
-    transform: scale(0.96) translate3d(-2.5%, 0, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-}
-
-@keyframes slideIris {
-  0% {
-    opacity: 0;
-    transform: scale(0.92);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes neonAuroraOne {
-  0% {
-    transform: translate3d(-8%, -6%, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(8%, 5%, 0) scale(1.12);
-  }
-  100% {
-    transform: translate3d(-8%, -6%, 0) scale(1);
-  }
-}
-
-@keyframes neonAuroraTwo {
-  0% {
-    transform: translate3d(6%, 8%, 0) scale(1.06);
-  }
-  50% {
-    transform: translate3d(-7%, -5%, 0) scale(0.95);
-  }
-  100% {
-    transform: translate3d(6%, 8%, 0) scale(1.06);
-  }
-}
-
-@keyframes neonGridShift {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(40px, 40px, 0);
-  }
-}
-
-@keyframes hotspotRing {
-  0% {
-    transform: scale(1);
+    transform: translate3d(-4%, 3%, 0) scale(1.07);
     opacity: 0.85;
   }
   100% {
-    transform: scale(2.1);
-    opacity: 0;
-  }
-}
-
-@keyframes introHalo {
-  0% {
-    opacity: 0;
-    transform: scale(0.75);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-
-@keyframes introCardRise {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.97);
-  }
-  100% {
-    opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
   }
 }
 
-.animate-ambient-drift-1 {
-  animation: ambientDriftOne 24s ease-in-out infinite alternate;
+@keyframes ambient-drift-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(0.96);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+    opacity: 0.6;
+  }
+}
+
+.ambient-bg-motion {
+  animation: bg-pan-zoom 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-architectural-grid {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(20, 184, 166, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 168, 83, 0.1) 1px, transparent 1px);
+}
+
+.dark .ambient-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(45, 212, 191, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 194, 139, 0.08) 1px, transparent 1px);
+}
+
+.ambient-drift-a {
+  animation: ambient-drift-a 16s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
-.animate-ambient-drift-2 {
-  animation: ambientDriftTwo 28s ease-in-out infinite alternate;
+.ambient-drift-b {
+  animation: ambient-drift-b 20s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
-.animate-ambient-drift-3 {
-  animation: ambientDriftThree 32s ease-in-out infinite alternate;
-  will-change: transform;
+/* ================================
+   Refined Hospitality Conic Frame
+   ================================ */
+@keyframes rotate-conic-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
-.animate-wave-glide {
-  animation: waveGlide 20s ease-in-out infinite alternate;
-  will-change: transform;
+.rotating-conic-frame {
+  position: relative;
+  border-radius: 26px;
+  padding: 2.5px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 24px 60px -14px rgba(13, 148, 136, 0.32),
+    0 12px 32px -12px rgba(212, 168, 83, 0.25),
+    0 0 0 1px rgba(45, 212, 191, 0.28);
 }
 
-.animate-ken-burns {
-  animation: kenBurnsSlow 18s cubic-bezier(0.25, 0.1, 0.25, 1) infinite alternate;
-  will-change: transform;
+.rotating-conic-frame::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 210%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  background: conic-gradient(
+    from 0deg,
+    #eadcc3 0deg,
+    #2dd4bf 70deg,
+    #0ea5e9 145deg,
+    #d4a853 215deg,
+    #14b8a6 290deg,
+    #eadcc3 360deg
+  );
+  animation: rotate-conic-spin 11s linear infinite;
 }
 
-.animate-ken-burns-reverse {
-  animation: kenBurnsReverse 20s cubic-bezier(0.25, 0.1, 0.25, 1) infinite alternate;
-  will-change: transform;
+.rotating-conic-inner {
+  position: relative;
+  border-radius: 23.5px;
+  width: 100%;
+  height: 100%;
 }
 
-.animate-ken-burns-pan {
-  animation: kenBurnsPan 19s cubic-bezier(0.25, 0.1, 0.25, 1) infinite alternate;
-  will-change: transform;
+/* ================================
+   Spatial Stage & Slide Transitions
+   ================================ */
+.spatial-horizon-grid {
+  background-image:
+    linear-gradient(to right, rgba(45, 212, 191, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 194, 139, 0.12) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(700px) rotateX(62deg);
+  transform-origin: center bottom;
 }
 
-.animate-slide-dissolve {
-  animation: slideDissolve 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.spatial-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(11, 19, 32, 0.85);
+  box-shadow: 0 28px 72px -18px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(18px);
 }
 
-.animate-slide-dolly-next {
-  animation: slideDollyNext 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.spatial-float-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
 }
 
-.animate-slide-dolly-prev {
-  animation: slideDollyPrev 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.spatial-float-card:hover {
+  transform: translateY(-2px);
 }
 
-.animate-slide-iris {
-  animation: slideIris 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes intro-halo {
+  0%, 100% { transform: scale(0.98); opacity: 0.7; }
+  50% { transform: scale(1.06); opacity: 1; }
 }
 
-.animate-neon-aurora-1 {
-  animation: neonAuroraOne 14s ease-in-out infinite;
-  will-change: transform;
+@keyframes intro-rise {
+  0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.animate-neon-aurora-2 {
-  animation: neonAuroraTwo 17s ease-in-out infinite;
-  will-change: transform;
+@keyframes slide-dissolve {
+  0% { opacity: 0.25; }
+  100% { opacity: 1; }
 }
 
-.animate-hotspot-ring {
-  animation: hotspotRing 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+@keyframes slide-dolly-next {
+  0% { opacity: 0.2; transform: translateX(22px) scale(1.02); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes slide-dolly-prev {
+  0% { opacity: 0.2; transform: translateX(-22px) scale(1.02); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes slide-iris {
+  0% { opacity: 0.35; transform: scale(0.97); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
 .animate-intro-halo {
-  animation: introHalo 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: intro-halo 5s ease-in-out infinite;
 }
-
 .animate-intro-rise {
-  animation: introCardRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: intro-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-slide-dissolve {
+  animation: slide-dissolve 0.35s ease-out;
+}
+.animate-slide-dolly-next {
+  animation: slide-dolly-next 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-slide-dolly-prev {
+  animation: slide-dolly-prev 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-slide-iris {
+  animation: slide-iris 0.38s ease-out;
 }
 
-/* Thin subtle horizontal filmstrip scrollbar */
+/* ================================
+   Custom Scrollbars & Filmstrip
+   ================================ */
+.custom-scrollbar::-webkit-scrollbar,
 .filmstrip-scroll::-webkit-scrollbar {
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
+
+.custom-scrollbar::-webkit-scrollbar-track,
 .filmstrip-scroll::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.5);
-  border-radius: 999px;
+  background: transparent;
 }
+
+.custom-scrollbar::-webkit-scrollbar-thumb,
 .filmstrip-scroll::-webkit-scrollbar-thumb {
-  background: rgba(34, 211, 238, 0.35);
-  border-radius: 999px;
+  background: rgba(45, 212, 191, 0.42);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover,
+.filmstrip-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 168, 83, 0.65);
+}
+
+/* ================================
+   Print & Reduced Motion Rules
+   ================================ */
+@media print {
+  .no-print {
+    display: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-ambient-drift-1,
-  .animate-ambient-drift-2,
-  .animate-ambient-drift-3,
-  .animate-wave-glide,
-  .animate-ken-burns,
-  .animate-ken-burns-reverse,
-  .animate-ken-burns-pan,
-  .animate-slide-dissolve,
-  .animate-slide-dolly-next,
-  .animate-slide-dolly-prev,
-  .animate-slide-iris,
-  .animate-neon-aurora-1,
-  .animate-neon-aurora-2,
-  .animate-hotspot-ring,
-  .animate-intro-halo,
-  .animate-intro-rise {
+  .ambient-bg-motion,
+  .ambient-drift-a,
+  .ambient-drift-b,
+  .rotating-conic-frame::before,
+  .animate-intro-halo {
     animation: none !important;
   }
 }

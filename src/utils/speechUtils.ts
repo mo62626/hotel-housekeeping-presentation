@@ -7,7 +7,7 @@ export function splitSpeechChunks(text: string): string[] {
   const cleaned = text.trim().replace(/\s+/g, ' ');
   if (!cleaned) return [];
 
-  const sentences = cleaned.split(/(?<=[.!?])\s+/);
+  const sentences = cleaned.split(/(?<=[.!?؟])\s+/);
   const chunks: string[] = [];
 
   for (const sentence of sentences) {
@@ -15,8 +15,7 @@ export function splitSpeechChunks(text: string): string[] {
       chunks.push(sentence);
       continue;
     }
-    // Further break extra-long sentences on clause boundaries for near-instant TTS start
-    const parts = sentence.split(/(?<=[,;—:])\s+/);
+    const parts = sentence.split(/(?<=[,;،—:])\s+/);
     let buffer = '';
     for (const part of parts) {
       if (buffer && `${buffer} ${part}`.length > 155) {
@@ -47,6 +46,7 @@ export function stopInstantSpeech(): void {
 }
 
 export interface InstantSpeechOptions {
+  lang?: 'en' | 'ar';
   rate?: number;
   pitch?: number;
   voices?: SpeechSynthesisVoice[];
@@ -88,11 +88,13 @@ export function speakInstantText(
     synth.resume();
   }
 
+  const targetLang = options.lang ?? 'en';
   const availableVoices =
     options.voices && options.voices.length > 0 ? options.voices : synth.getVoices();
-  const preferredVoice = selectBroadcastVoice(availableVoices);
-  const clampedRate = Math.min(1.35, Math.max(0.65, (options.rate ?? 1) * 1.03));
-  const pitch = options.pitch ?? 0.94;
+  const preferredVoice = selectBroadcastVoice(availableVoices, targetLang);
+  // Warm, authoritative luxury-commercial baritone tuning
+  const clampedRate = Math.min(1.28, Math.max(0.65, (options.rate ?? 1) * 0.94));
+  const pitch = options.pitch ?? 0.85;
 
   const speakChunkAt = (chunkIdx: number) => {
     if (myToken !== activeSpeechToken) return;
@@ -102,7 +104,7 @@ export function speakInstantText(
     }
 
     const utterance = new SpeechSynthesisUtterance(chunks[chunkIdx]);
-    utterance.lang = 'en-US';
+    utterance.lang = targetLang === 'ar' ? 'ar-EG' : 'en-US';
     utterance.pitch = pitch;
     utterance.rate = clampedRate;
     if (preferredVoice) {
@@ -127,7 +129,6 @@ export function speakInstantText(
   };
 
   if (hadActiveSpeech) {
-    // Brief yield after cancel() prevents Chromium from dropping or stalling the next speak() call
     pendingSpeechTimer = window.setTimeout(() => {
       pendingSpeechTimer = null;
       speakChunkAt(0);

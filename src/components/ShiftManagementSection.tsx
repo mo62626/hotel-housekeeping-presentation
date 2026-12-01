@@ -89,16 +89,16 @@ export function ShiftManagementSection({
       id="shift-management"
       aria-label="Shift Management and AM PM Handover Timeline"
       data-testid="shift-management-section"
-      className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0B1421]/85 p-6 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.75)] backdrop-blur-md sm:p-9"
+      className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0D1624]/82 p-6 shadow-[0_24px_64px_-24px_rgba(0,0,0,0.7)] backdrop-blur-md sm:p-9"
     >
       <div className="space-y-8">
         {/* Header & Roster Filter */}
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/[0.08] pb-6">
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium text-[#F5DFB5]">
+            <p className="text-sm font-semibold text-[#EADCC3]">
               12-Hour Shift Choreography · AM 6:00 AM–4:30 PM ↔ Handover 3:30 PM–4:30 PM ↔ PM 4:00 PM–11:30 PM
             </p>
-            <h2 className="font-display mt-1.5 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display mt-1.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Shift Management &amp; AM / PM Handover
             </h2>
             {showArabic && (
@@ -315,12 +315,12 @@ export function ShiftManagementSection({
           {/* Left Column: Selected Shift Summary & Primary Duties */}
           <div
             data-testid="selected-shift-details"
-            className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#080D15] p-6 lg:col-span-6"
+            className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0A1320]/90 p-6 lg:col-span-6"
           >
             <div>
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.08] pb-4">
                 <div>
-                  <span className="font-mono-tabular text-xs font-semibold text-[#E2C28B]">
+                  <span className="text-xs font-semibold text-[#EADCC3]">
                     {selectedShift.code} · {selectedShift.startTime}–{selectedShift.endTime} ·{' '}
                     {formatShiftDuration(selectedShift.durationHours)}
                   </span>
@@ -390,12 +390,12 @@ export function ShiftManagementSection({
           {/* Right Column: Interactive AM ↔ PM Handover Procedure Timeline (15:30 – 16:30) */}
           <div
             data-testid="am-pm-handover-panel"
-            className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#080D15] p-6 lg:col-span-6"
+            className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0A1320]/90 p-6 lg:col-span-6"
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
                 <div>
-                  <span className="font-mono-tabular text-xs font-semibold text-teal-300">
+                  <span className="text-xs font-semibold text-teal-200">
                     Step-by-Step Protocol · 3:30 PM – 4:30 PM (60 min)
                   </span>
                   <h3 className="mt-1 text-lg font-semibold text-white">

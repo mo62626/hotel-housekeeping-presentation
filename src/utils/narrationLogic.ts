@@ -146,15 +146,15 @@ export function getNarrationStateAtWord(
 
 export function estimateWordDelayMs(word: string, rate = 1): number {
   const safeRate = Math.max(0.5, Math.min(2, rate));
-  // Calibrated for crisp commercial broadcast delivery (~145-152 wpm)
-  const base = 285 + Math.min(165, word.length * 16);
-  const punctuationBonus = /[.!?]$/.test(word) ? 260 : /[,;:—]$/.test(word) ? 125 : 0;
+  // Calibrated for rich luxury-commercial baritone narrator cadence (~142 wpm)
+  const base = 305 + Math.min(165, word.length * 16);
+  const punctuationBonus = /[.!?]$/.test(word) ? 260 : /[,;:—]$/.test(word) ? 130 : 0;
   return Math.round((base + punctuationBonus) / safeRate);
 }
 
 export function estimatePlanDurationMs(plan: NarrationPlan, rate = 1): number {
   const wordMs = plan.words.reduce((sum, w) => sum + estimateWordDelayMs(w, rate), 0);
-  return wordMs + 700; // Includes clean end-of-slide transition breath
+  return wordMs + 600;
 }
 
 export function calculateDeckNarrationStats(
@@ -186,47 +186,134 @@ export interface VoiceCandidate {
   localService?: boolean;
 }
 
-const BROADCAST_VOICE_PRIORITY = [
-  'google us english',
-  'microsoft guy online',
-  'microsoft davis',
-  'microsoft aria online',
-  'microsoft jenny online',
-  'natural',
-  'neural',
-  'studio',
-  'daniel',
-  'alex',
+// Known female synthesizer voices penalized strictly so deep male commercial narration leads
+const FEMALE_VOICE_PATTERNS = [
+  'female',
+  'woman',
+  'aria',
+  'jenny',
   'samantha',
+  'victoria',
   'karen',
+  'zira',
+  'hazel',
+  'susan',
+  'libby',
+  'sonia',
+  'natasha',
+  'fiona',
+  'moira',
+  'tessa',
+  'allison',
+  'ava',
+  'kate',
+  'serena',
+  'veena',
+  'lekha',
+  'linda',
+  'heather',
+  'emily',
+  'claire',
+  'amy',
+  'emma',
+  'joanna',
+  'salli',
+  'kimberly',
+  'kendra',
+  'ivy',
+  'nicole',
+  'catherine',
+  'google us english', // Google Chrome's default "Google US English" is female; prefer Male/Guy/Davis/UK Male first
+  'salma',
+  'hoda',
+  'laila',
+  'zeina',
+  'mariam',
+  'rana',
+  'amira',
+  'amina',
 ];
 
-export function selectBroadcastVoice<T extends VoiceCandidate>(voices: T[]): T | null {
+const MALE_COMMERCIAL_ENGLISH_PRIORITY = [
+  'microsoft guy online',
+  'microsoft davis',
+  'microsoft andrew',
+  'microsoft ryan',
+  'microsoft christopher',
+  'google uk english male',
+  'microsoft eric',
+  'microsoft george',
+  'microsoft mark',
+  'daniel',
+  'arthur',
+  'oliver',
+  'alex',
+  'aaron',
+  'thomas',
+  'fred',
+  'ravi',
+  'rishi',
+  'male',
+  'studio',
+  'natural',
+  'neural',
+];
+
+const MALE_ARABIC_PRIORITY = [
+  'microsoft shakir',
+  'microsoft hamed',
+  'microsoft naayf',
+  'tarik',
+  'majed',
+  'maged',
+  'shakir',
+  'hamed',
+  'naayf',
+  'male',
+  'natural',
+  'neural',
+];
+
+export function selectBroadcastVoice<T extends VoiceCandidate>(
+  voices: T[],
+  lang: 'en' | 'ar' = 'en'
+): T | null {
   if (!voices || voices.length === 0) return null;
-  const englishVoices = voices.filter((v) => /^en([-_]|$)/i.test(v.lang));
-  if (englishVoices.length === 0) return null;
+  const langRegex = lang === 'ar' ? /^ar([-_]|$)/i : /^en([-_]|$)/i;
+  const filtered = voices.filter((v) => langRegex.test(v.lang));
+  if (filtered.length === 0) return null;
 
-  let bestVoice = englishVoices[0];
-  let bestScore = -1;
+  const priorities = lang === 'ar' ? MALE_ARABIC_PRIORITY : MALE_COMMERCIAL_ENGLISH_PRIORITY;
+  let bestVoice = filtered[0];
+  let bestScore = -10_000;
 
-  for (const voice of englishVoices) {
+  for (const voice of filtered) {
     const lower = voice.name.toLowerCase();
-    let score = voice.lang.toLowerCase().startsWith('en-us') ? 20 : 10;
+    let score = lang === 'en'
+      ? voice.lang.toLowerCase().startsWith('en-us') || voice.lang.toLowerCase().startsWith('en-gb')
+        ? 25
+        : 10
+      : voice.lang.toLowerCase().startsWith('ar-eg') || voice.lang.toLowerCase().startsWith('ar-sa')
+        ? 25
+        : 15;
 
-    // On-device voices respond in <40ms whereas remote cloud voices add multi-second buffering delay
     if (voice.localService === true) {
-      score += 45;
-    } else if (voice.localService === false) {
-      score -= 15;
+      score += 35;
     }
 
-    for (let i = 0; i < BROADCAST_VOICE_PRIORITY.length; i += 1) {
-      if (lower.includes(BROADCAST_VOICE_PRIORITY[i])) {
-        score += 100 - i * 5;
+    for (let i = 0; i < priorities.length; i += 1) {
+      if (lower.includes(priorities[i])) {
+        score += 140 - i * 4;
       }
     }
+
+    // Strongly reject female voices so a warm authoritative male narrator is chosen
+    if (FEMALE_VOICE_PATTERNS.some((pat) => lower.includes(pat))) {
+      score -= 450;
+    }
+
     if (lower.includes('compact') || lower.includes('espeak')) {
-      score -= 50;
+      score -= 80;
     }
 
     if (score > bestScore) {

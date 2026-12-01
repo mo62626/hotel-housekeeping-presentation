@@ -1,55 +1,48 @@
+/**
+ * 4-layer fixed ambient hospitality background:
+ * 1) 3-column smooth panning photo collage of real Housekeeping Operations
+ * 2) Soft ocean-slate / alabaster translucent gradient veil
+ * 3) Architectural blueprint grid in subtle teal & champagne gold
+ * 4) Two drifting teal (#2DD4BF) and champagne-gold (#D4A853) ambient glow orbs
+ */
 export function AmbientBackdrop() {
   return (
     <div
       aria-hidden="true"
       data-testid="ambient-animated-backdrop"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#070E18]"
+      className="no-print pointer-events-none fixed inset-0 z-0 overflow-hidden bg-gradient-to-br from-[#F7F5F0] via-[#F2F6F8] to-[#EAEFF4] dark:from-[#050911] dark:via-[#081220] dark:to-[#070E18]"
     >
-      {/* Calm Deep Ocean Base Gradient */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(20,83,105,0.28),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(19,78,74,0.22),transparent_58%)]" />
-
-      {/* Slow Drifting Lagoon Teal Silk Light */}
-      <div className="animate-ambient-drift-1 absolute -top-40 -left-32 h-[42rem] w-[42rem] rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.13)_0%,rgba(56,189,248,0.06)_44%,transparent_72%)] blur-3xl" />
-
-      {/* Soft Eye-Comfortable Seafoam & Warm Sand Mist */}
-      <div className="animate-ambient-drift-2 absolute top-1/3 -right-32 h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(125,211,252,0.10)_0%,rgba(245,223,181,0.055)_46%,transparent_74%)] blur-3xl" />
-
-      {/* Gentle Deep Horizon Breeze Glow */}
-      <div className="animate-ambient-drift-3 absolute -bottom-44 left-1/4 h-[36rem] w-[48rem] rounded-full bg-[radial-gradient(ellipse,rgba(94,234,212,0.085)_0%,rgba(30,64,95,0.12)_48%,transparent_75%)] blur-3xl" />
-
-      {/* Subtle Architectural Coastal Wave Hairlines */}
-      <svg
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="none"
-        className="animate-wave-glide absolute inset-0 h-full w-full opacity-[0.09]"
-      >
-        <defs>
-          <linearGradient id="coastalWaveStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#5EEAD4" stopOpacity="0" />
-            <stop offset="45%" stopColor="#5EEAD4" stopOpacity="0.8" />
-            <stop offset="75%" stopColor="#F5DFB5" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#7DD3FC" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M -120 260 C 260 190, 560 330, 940 245 C 1200 185, 1360 220, 1560 265"
-          fill="none"
-          stroke="url(#coastalWaveStroke)"
-          strokeWidth="1.2"
+      {/* Layer 1: 3-column animated housekeeping photo collage */}
+      <div className="ambient-bg-motion grid h-full w-full grid-cols-3 gap-0 opacity-[0.38] blur-[1px] saturate-115 contrast-105 dark:opacity-[0.26]">
+        <img
+          src="/src/assets/images/hk_aquatic_lobby_1795937939073.jpg"
+          alt=""
+          referrerPolicy="no-referrer"
+          className="h-full w-full object-cover"
         />
-        <path
-          d="M -120 520 C 280 590, 620 450, 980 530 C 1220 580, 1380 500, 1560 470"
-          fill="none"
-          stroke="url(#coastalWaveStroke)"
-          strokeWidth="1"
+        <img
+          src="/src/assets/images/hk_suite_linen_1795937939730.jpg"
+          alt=""
+          referrerPolicy="no-referrer"
+          className="h-full w-full object-cover"
         />
-        <path
-          d="M -120 760 C 310 700, 650 820, 1020 740 C 1260 690, 1400 740, 1560 770"
-          fill="none"
-          stroke="url(#coastalWaveStroke)"
-          strokeWidth="1.1"
+        <img
+          src="/src/assets/images/hk_eco_team_operations_1795939046412.jpg"
+          alt=""
+          referrerPolicy="no-referrer"
+          className="h-full w-full object-cover"
         />
-      </svg>
+      </div>
+
+      {/* Layer 2: Calm hospitality translucent veil */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#F7F5F0]/62 via-[#EDF3F6]/52 to-[#E5EDF4]/64 dark:from-[#040811]/80 dark:via-[#071321]/72 dark:to-[#060E1A]/82" />
+
+      {/* Layer 3: Architectural grid overlay */}
+      <div className="ambient-architectural-grid absolute inset-0" />
+
+      {/* Layer 4: Drifting Lagoon Teal & Champagne Gold glow orbs */}
+      <div className="ambient-drift-a absolute -top-24 -right-24 h-[30rem] w-[30rem] rounded-full bg-teal-400/20 blur-3xl" />
+      <div className="ambient-drift-b absolute -bottom-28 -left-24 h-[32rem] w-[32rem] rounded-full bg-[#D4A853]/22 blur-3xl" />
     </div>
   );
 }

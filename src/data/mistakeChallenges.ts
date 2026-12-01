@@ -81,12 +81,42 @@ const QUESTION_STOPWORDS = new Set([
   'على',
   'ليه',
   'ايه',
+  'إيه',
   'غلط',
   'صح',
   'الصورة',
   'ده',
   'دي',
+  'ازاي',
+  'إزاي',
+  'نصلح',
+  'نصلحه',
+  'المشكلة',
+  'الخطأ',
+  'الحل',
 ]);
+
+const BILINGUAL_AUDIT_SYNONYMS: Array<{ keys: string[]; boosts: string[] }> = [
+  { keys: ['زجاجة', 'كيميائي', 'منظف', 'بخاخ', 'كوب', 'bottle', 'spray', 'chemical', 'glass'], boosts: ['bottle', 'chemical', 'spray', 'زجاجة', 'منظف'] },
+  { keys: ['درج', 'كومود', 'فوطة', 'drawer', 'rag', 'cloth', 'nightstand'], boosts: ['drawer', 'hanging', 'درج', 'كومود'] },
+  { keys: ['اباجورة', 'أباجورة', 'لمبة', 'مصباح', 'lamp', 'lampshade', 'shade'], boosts: ['lampshade', 'crooked', 'أباجورة'] },
+  { keys: ['لوحة', 'برواز', 'صورة', 'حائط', 'frame', 'painting', 'artwork', 'wall'], boosts: ['frame', 'painting', 'لوحة'] },
+  { keys: ['روب', 'كرسي', 'robe', 'bathrobe', 'armchair', 'chair'], boosts: ['bathrobe', 'armchair', 'روب'] },
+  { keys: ['لحاف', 'سرير', 'مفرش', 'مخدة', 'وسادة', 'duvet', 'bed', 'pillow', 'sheet'], boosts: ['duvet', 'pillow', 'لحاف', 'وسادة'] },
+  { keys: ['صينية', 'اكل', 'أكل', 'طعام', 'tray', 'food', 'plate'], boosts: ['tray', 'room-service', 'صينية'] },
+  { keys: ['مقعد', 'قهوة', 'بطانية', 'coffee', 'bench', 'cup', 'throw'], boosts: ['bench', 'coffee', 'مقعد', 'قهوة'] },
+  { keys: ['سجادة', 'سجاد', 'rug', 'carpet', 'curled', 'trip'], boosts: ['rug', 'curled', 'سجادة'] },
+  { keys: ['جاروف', 'مقشة', 'سلك', 'فرشاة', 'dustpan', 'broom', 'cord', 'wire'], boosts: ['dustpan', 'cord', 'جاروف', 'سلك'] },
+  { keys: ['شباك', 'نافذة', 'ورق', 'مناديل', 'window', 'tissue', 'core', 'sill'], boosts: ['window', 'tissue', 'نافذة', 'مناديل'] },
+  { keys: ['مساحة', 'ممسحة', 'mop', 'wet'], boosts: ['mop', 'wet', 'ممسحة'] },
+  { keys: ['دش', 'صابون', 'زجاج', 'بقع', 'shower', 'soap', 'scum', 'puddle', 'brush'], boosts: ['shower', 'soap', 'brush', 'دش', 'صابون'] },
+  { keys: ['زبالة', 'سلة', 'قمامة', 'مهملات', 'trash', 'bin', 'waste'], boosts: ['trash', 'bin', 'سلة', 'نفايات'] },
+  { keys: ['منشفة', 'فوطة', 'towel', 'rack', 'vanity'], boosts: ['towel', 'rack', 'منشفة'] },
+  { keys: ['مرآة', 'مراية', 'معجون', 'صنبور', 'mirror', 'toothpaste', 'soap', 'pump'], boosts: ['mirror', 'pump', 'مرآة'] },
+  { keys: ['مكنسة', 'vacuum'], boosts: ['vacuum', 'مكنسة'] },
+  { keys: ['عربة', 'ترولي', 'trolley', 'cart', 'hamper', '314', 'door', 'باب'], boosts: ['trolley', 'cart', '314', 'العربة', 'الباب'] },
+  { keys: ['تحذير', 'لوحة', 'علامة', 'sign', 'caution', 'boxes', 'كرتون'], boosts: ['sign', 'cardboard', 'تحذير', 'كرتون'] },
+];
 
 export function analyzeScenarioPoint(
   scenario: MistakeChallengeScenario,
@@ -97,18 +127,30 @@ export function analyzeScenarioPoint(
   const q = questionText.trim().toLowerCase();
 
   if (q) {
-    const tokens = q
+    const rawTokens = q
       .replace(/[?!.,،؟]/g, ' ')
       .split(/\s+/)
-      .filter((token) => token.length >= 3 && !QUESTION_STOPWORDS.has(token));
+      .filter((token) => token.length >= 2 && !QUESTION_STOPWORDS.has(token));
 
-    if (tokens.length > 0) {
+    const expandedTokens = new Set<string>(rawTokens);
+    for (const token of rawTokens) {
+      for (const group of BILINGUAL_AUDIT_SYNONYMS) {
+        if (group.keys.some((k) => token.includes(k) || k.includes(token))) {
+          for (const b of group.boosts) expandedTokens.add(b);
+        }
+      }
+    }
+
+    if (expandedTokens.size > 0) {
       let bestZone: RoomAuditZone | null = null;
       let bestScore = 0;
 
       for (const z of scenario.auditZones) {
         const hay = `${z.objectName} ${z.objectNameAr} ${z.whyEn} ${z.whyAr}`.toLowerCase();
-        const score = tokens.reduce((acc, t) => acc + (hay.includes(t) ? 1 : 0), 0);
+        let score = 0;
+        for (const t of expandedTokens) {
+          if (hay.includes(t)) score += 1;
+        }
         if (score > bestScore) {
           bestScore = score;
           bestZone = z;
@@ -170,6 +212,20 @@ export function analyzeScenarioPoint(
       status: 'mistake',
       whyEn: nearestSpot.mistake,
       whyAr: nearestSpot.mistakeAr,
+      fixEn: nearestSpot.solution,
+      fixAr: nearestSpot.solutionAr,
+      linkedMistakeId: nearestSpot.id,
+    };
+  }
+
+  if (q && nearestSpot) {
+    return {
+      zoneId: `qa-focus-${nearestSpot.id}`,
+      objectName: `${scenario.title} · Checkpoint #${nearestSpot.id}: ${nearestSpot.label}`,
+      objectNameAr: `${scenario.titleAr} · النقطة رقم ${nearestSpot.id}: ${nearestSpot.labelAr}`,
+      status: 'mistake',
+      whyEn: `${nearestSpot.mistake} (General audit rule: ${scenario.preventionRule})`,
+      whyAr: `${nearestSpot.mistakeAr} — القاعدة العامة للتدقيق: ${scenario.preventionRuleAr}`,
       fixEn: nearestSpot.solution,
       fixAr: nearestSpot.solutionAr,
       linkedMistakeId: nearestSpot.id,

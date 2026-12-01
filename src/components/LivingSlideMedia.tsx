@@ -389,8 +389,8 @@ export function LivingSlideMedia({
                   spatialArActive ? 'rounded-2xl' : ''
                 }`}
                 style={{
-                  maskImage: `radial-gradient(circle 178px at ${focusX}% ${focusY}%, transparent 0%, transparent 54%, black 100%)`,
-                  WebkitMaskImage: `radial-gradient(circle 178px at ${focusX}% ${focusY}%, transparent 0%, transparent 54%, black 100%)`,
+                  maskImage: `radial-gradient(circle 106px at ${focusX}% ${focusY}%, transparent 0%, transparent 56%, black 100%)`,
+                  WebkitMaskImage: `radial-gradient(circle 106px at ${focusX}% ${focusY}%, transparent 0%, transparent 56%, black 100%)`,
                 }}
               />
               <div
@@ -400,9 +400,9 @@ export function LivingSlideMedia({
                   left: `${focusX}%`,
                   top: `${focusY}%`,
                 }}
-                className="pointer-events-none absolute flex h-44 w-44 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-teal-200/75 shadow-[0_0_46px_rgba(45,212,191,0.38)] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                className="pointer-events-none absolute flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-teal-200/80 shadow-[0_0_34px_rgba(45,212,191,0.45)] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
               >
-                <span className="h-[9.5rem] w-[9.5rem] rounded-full border border-[#E2C28B]/40" />
+                <span className="h-[5.75rem] w-[5.75rem] rounded-full border border-[#E2C28B]/50" />
               </div>
             </>
           );

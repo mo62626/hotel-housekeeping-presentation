@@ -6,12 +6,14 @@ import {
   Clock,
   Crosshair,
   Languages,
+  ShieldCheck,
   Square,
   Users,
   Volume2,
   Wrench,
 } from 'lucide-react';
 import type { PresentationSlide } from '../data/slides';
+import { STRATEGIC_EVALUATION_PILLARS } from '../data/strategicEvaluation';
 import { buildFullSlideSpeech, formatTimeSeconds } from '../utils/deckLogic';
 import {
   calculateDeckNarrationStats,
@@ -96,13 +98,13 @@ export function NeonPresenterCoach({
     <section
       aria-label="Neon Presenter Explanation Studio"
       data-testid="neon-presenter-coach"
-      className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0B1421]/85 p-6 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.75)] backdrop-blur-md sm:p-9"
+      className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0D1624]/82 p-6 shadow-[0_24px_64px_-24px_rgba(0,0,0,0.7)] backdrop-blur-md sm:p-9"
     >
       <div className="space-y-8">
         {/* Coach Editorial Header */}
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/[0.08] pb-6">
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium text-[#F5DFB5]">
+            <p className="text-sm font-semibold text-[#EADCC3]">
               {slide.coach.stageLabel} · {slide.kind === 'video' ? 'Real 1080p Video Reel' : '4K Photography'} · ~{formatTimeSeconds(currentSlideSec)} · Full Deck {formatTimeSeconds(deckStats.totalSeconds)} / 10:00
             </p>
             <h2 className="font-display mt-1.5 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
@@ -218,13 +220,13 @@ export function NeonPresenterCoach({
                 }`}
               >
                 <span
-                  className={`font-mono-tabular text-[10px] font-semibold ${
-                    isCurrent ? 'text-[#E2C28B]' : 'text-teal-300/75'
+                  className={`font-mono-tabular text-xs font-bold ${
+                    isCurrent ? 'text-[#EADCC3]' : 'text-teal-200/85'
                   }`}
                 >
                   {item.indexLabel}
                 </span>
-                <span className="mt-0.5 line-clamp-1 text-[11px] font-medium">
+                <span className="mt-0.5 line-clamp-1 text-xs font-semibold">
                   {showArabic ? item.coach.cyclePhaseAr : item.coach.cyclePhase}
                 </span>
                 {isCurrent && (
@@ -608,13 +610,13 @@ export function NeonPresenterCoach({
                 type="button"
                 onClick={onPrev}
                 disabled={currentIndex === 0}
-                className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/10 bg-[#080D15] px-4 text-xs font-medium text-slate-200 transition-colors hover:border-teal-300/40 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap shrink-0"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/10 bg-[#09121D] px-4 text-xs font-semibold text-slate-200 transition-colors hover:border-teal-300/40 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap shrink-0"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 <span>Previous Slide</span>
               </button>
 
-              <span className="font-mono-tabular text-xs font-medium text-[#E2C28B]">
+              <span className="font-mono-tabular text-xs font-semibold text-[#EADCC3]">
                 {slide.indexLabel} / {String(totalSlides).padStart(2, '0')}
               </span>
 
@@ -622,7 +624,7 @@ export function NeonPresenterCoach({
                 type="button"
                 onClick={onNext}
                 disabled={currentIndex === totalSlides - 1}
-                className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/10 bg-[#080D15] px-4 text-xs font-medium text-slate-200 transition-colors hover:border-teal-300/40 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap shrink-0"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/10 bg-[#09121D] px-4 text-xs font-semibold text-slate-200 transition-colors hover:border-teal-300/40 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap shrink-0"
               >
                 <span>Next Slide</span>
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -630,6 +632,65 @@ export function NeonPresenterCoach({
             </div>
           </div>
         </div>
+
+        {/* Final Slide (10) Strategic SWOT Callout inside Coach */}
+        {currentIndex === totalSlides - 1 && (
+          <div
+            data-testid="coach-final-swot-panel"
+            className="rounded-2xl border border-[#EADCC3]/30 bg-[#09121D]/88 p-5 sm:p-6"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+              <div>
+                <div className="flex items-center gap-2 text-sm font-bold text-[#EADCC3]">
+                  <ShieldCheck className="h-4 w-4 text-teal-200" aria-hidden="true" />
+                  <span>Final Slide Smart Speaker Topics · نقاط القوة والضعف والتحديات</span>
+                </div>
+                {showArabic && (
+                  <p dir="rtl" className="mt-1 text-right text-xs font-medium text-teal-200/90">
+                    يذكرها المتحدث الذكي بوضوح وتفصيل عند تشغيل الصوت على هذه الشريحة الأخيرة
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => speakText(buildFullSlideSpeech(slide))}
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-teal-300 px-3.5 text-xs font-bold text-slate-950 transition-colors hover:bg-teal-200 whitespace-nowrap shrink-0"
+              >
+                <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{showArabic ? 'استمع للشريحة كاملة' : 'Speak Slide 10 SWOT'}</span>
+              </button>
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+              {STRATEGIC_EVALUATION_PILLARS.map((pillar) => (
+                <div
+                  key={`coach-swot-${pillar.id}`}
+                  className="rounded-xl border border-white/[0.08] bg-[#0D1624]/85 p-4"
+                >
+                  <p className="text-sm font-bold text-white">{pillar.title}</p>
+                  {showArabic && (
+                    <p dir="rtl" className="mt-0.5 text-right text-xs font-bold text-[#EADCC3]">
+                      {pillar.titleAr}
+                    </p>
+                  )}
+                  <ul className="mt-2.5 space-y-2">
+                    {pillar.points.map((pt) => (
+                      <li key={`coach-pt-${pt.id}`} className="text-xs leading-relaxed text-slate-200">
+                        <span className="font-semibold text-teal-200">• {pt.title}: </span>
+                        <span>{pt.summaryEn}</span>
+                        {showArabic && (
+                          <span dir="rtl" className="mt-0.5 block text-right text-slate-300">
+                            {pt.summaryAr}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

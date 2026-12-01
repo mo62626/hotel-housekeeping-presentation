@@ -188,16 +188,16 @@ export function MistakeChallengeSection({
       id="mistake-challenge"
       aria-label="Interactive Spot the Mistake and Fixed Photo Inspector"
       data-testid="mistake-challenge-section"
-      className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0B111A] p-4 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.8)] sm:p-8"
+      className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0D1624]/82 p-4 shadow-[0_24px_64px_-24px_rgba(0,0,0,0.7)] backdrop-blur-md sm:p-8"
     >
       <div className="space-y-6">
         {/* Header & Scenario Tabs */}
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
           <div className="min-w-0 flex-1">
-            <p className="font-mono-tabular text-xs font-medium text-[#E2C28B]">
+            <p className="text-sm font-semibold text-[#EADCC3]">
               AI Spot &amp; Fix Audit · Case {scenario.indexLabel} / 03 · {scenario.zoneLabel}
             </p>
-            <h2 className="font-display mt-1.5 text-2xl font-semibold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display mt-1.5 text-2xl font-bold tracking-tight text-white sm:text-4xl">
               Spot the Mistake &amp; Apply Fix in Photo
             </h2>
             {showArabic && (
@@ -440,26 +440,26 @@ export function MistakeChallengeSection({
                 </>
               )}
 
-              {/* Subtle Top/Bottom Photo Scrim & State Caption */}
-              <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex items-center justify-between gap-2 rounded-lg bg-[#060C14]/75 px-3 py-1.5 text-[11px] text-slate-200 backdrop-blur-md">
-                <span>
-                  {viewMode === 'fixed'
-                    ? 'Right Solution Applied · الصورة الصحيحة بعد المعالجة'
-                    : viewMode === 'compare'
-                      ? 'Left: Mistake Photo · Right: Fixed Photo (Drag to compare)'
-                      : 'Click ANY spot on the image to ask why it is right or wrong'}
+            </div>
+            {/* Subtle Photo State Caption Below Frame (never overlaps bottom mistake pins) */}
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#08111D]/85 px-3 py-2 text-xs text-slate-200">
+              <span>
+                {viewMode === 'fixed'
+                  ? 'Right Solution Applied · الصورة الصحيحة بعد المعالجة'
+                  : viewMode === 'compare'
+                    ? 'Left: Mistake Photo · Right: Fixed Photo (Drag to compare)'
+                    : 'Click ANY spot on the image to ask why it is right or wrong · اضغط على أي مكان في الصورة للفحص'}
+              </span>
+              {clickedPoint && viewMode !== 'fixed' && viewMode !== 'compare' && (
+                <span className="font-mono-tabular text-[#EADCC3]">
+                  ({Math.round(clickedPoint.x)}%, {Math.round(clickedPoint.y)}%)
                 </span>
-                {clickedPoint && viewMode !== 'fixed' && viewMode !== 'compare' && (
-                  <span className="font-mono-tabular text-[#E2C28B]">
-                    ({Math.round(clickedPoint.x)}%, {Math.round(clickedPoint.y)}%)
-                  </span>
-                )}
-              </div>
+              )}
             </div>
           </div>
 
           {/* Right: Interactive AI Inspector Q&A + Instant Diagnosis + Fix Photo Trigger */}
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#080D15] p-5 lg:col-span-5">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#0A1320]/90 p-5 lg:col-span-5">
             <div className="space-y-4">
               {/* Interactive Ask Question Bar */}
               <form onSubmit={handleFormSubmit} className="space-y-2">
@@ -582,13 +582,13 @@ export function MistakeChallengeSection({
                       )}
                       <span>{pointFinding.objectName}</span>
                     </span>
-                    <span className="font-mono-tabular text-[11px] font-semibold text-[#E2C28B]">
+                    <span className="text-xs font-semibold text-[#EADCC3]">
                       {pointFinding.status === 'mistake' ? 'Needs Fix' : 'Standard Verified'}
                     </span>
                   </div>
 
                   {showArabic && (
-                    <p dir="rtl" className="text-xs font-semibold text-[#E2C28B]">
+                    <p dir="rtl" className="text-xs font-semibold text-[#EADCC3]">
                       {pointFinding.objectNameAr}
                     </p>
                   )}
@@ -615,12 +615,12 @@ export function MistakeChallengeSection({
                   </div>
 
                   {aiStatusNote && (
-                    <p className="text-[11px] text-slate-400">{aiStatusNote}</p>
+                    <p className="text-xs text-slate-400">{aiStatusNote}</p>
                   )}
                 </div>
               ) : (
                 <div className="space-y-2.5 border-t border-white/[0.08] pt-3.5">
-                  <div className="divide-y divide-white/[0.06] rounded-xl border border-white/[0.06] bg-[#060A10]/60 px-3">
+                  <div className="max-h-[265px] divide-y divide-white/[0.06] overflow-y-auto rounded-xl border border-white/[0.06] bg-[#08101A]/75 px-3">
                     {scenario.mistakes.map((spot, idx) => (
                       <button
                         key={`checklist-${spot.id}`}
@@ -635,13 +635,13 @@ export function MistakeChallengeSection({
                         }}
                         className="flex w-full items-start gap-2.5 py-2 text-left transition-colors hover:text-white"
                       >
-                        <span className="font-mono-tabular mt-0.5 text-xs font-bold text-[#E2C28B]">
-                          0{spot.id}
+                        <span className="font-mono-tabular mt-0.5 text-xs font-bold text-[#EADCC3]">
+                          {String(spot.id).padStart(2, '0')}
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs font-medium text-slate-100">{spot.label}</p>
+                          <p className="text-xs font-semibold text-slate-100">{spot.label}</p>
                           {showArabic && (
-                            <p dir="rtl" className="mt-0.5 text-[11px] leading-snug text-teal-200/90">
+                            <p dir="rtl" className="mt-0.5 text-xs leading-snug text-teal-200/90">
                               {spot.labelAr}
                             </p>
                           )}
